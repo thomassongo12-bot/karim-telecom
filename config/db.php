@@ -11,7 +11,7 @@ define('DB_NAME', 'u151921317_karim_telecom');
 
 // WhatsApp
 define('WA_NUMBER', '237692091345');
-define('SITE_NAME', 'Karim Telecom');
+define('SITE_NAME', 'Pepe');
 
 // URL de base
 // En local XAMPP : '/Karim_Telecom'

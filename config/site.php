@@ -1,6 +1,6 @@
 <?php
 return [
-    'nom_site'       => 'Karim Telecom',
+    'nom_site'       => 'Pepe',
     'slogan'         => '',
     'logo'           => 'logo_6aee3f3202faa.png',
     'favicon'        => 'favicon_6aee3f3203a2b.png',
