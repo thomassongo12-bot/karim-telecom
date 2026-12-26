@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $pdo = getDB();
 $B   = BASE_URL;
@@ -22,9 +22,9 @@ $similaires = $sim->fetchAll();
 $avis   = $pdo->query("SELECT * FROM avis ORDER BY RAND() LIMIT 3")->fetchAll();
 $photos = getProduitImages($pdo, $p['id']);
 
-$pageTitle  = $p['nom'] . ' — ' . formatPrix($p['prix']) . ' | Karim Telecom Douala';
-$pageDesc   = 'Achetez le ' . $p['nom'] . ' à ' . formatPrix($p['prix']) . ' chez Karim Telecom Douala. Paiement à la livraison, garantie ' . $p['garantie'] . '. 100% original, boîte scellée.';
-$waMsg      = 'Bonjour Karim Telecom, je voudrais commander le ' . $p['nom'] . ' à ' . formatPrix($p['prix']) . '. Est-il disponible ?';
+$pageTitle  = $p['nom'] . ' — ' . formatPrix($p['prix']) . ' | Pepe Douala';
+$pageDesc   = 'Achetez le ' . $p['nom'] . ' à ' . formatPrix($p['prix']) . ' chez Pepe Douala. Paiement à la livraison, garantie ' . $p['garantie'] . '. 100% original, boîte scellée.';
+$waMsg      = 'Bonjour Pepe, je voudrais commander le ' . $p['nom'] . ' à ' . formatPrix($p['prix']) . '. Est-il disponible ?';
 
 // Image OG
 $mainImgUrl = getMainImage($pdo, $p['id']);
@@ -42,7 +42,7 @@ $pageJsonLd = json_encode([
         'price'         => $p['prix'],
         'priceCurrency' => 'XAF',
         'availability'  => $p['en_stock'] ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-        'seller'        => ['@type'=>'LocalBusiness','name'=>'Karim Telecom','address'=>['@type'=>'PostalAddress','addressLocality'=>'Douala','addressCountry'=>'CM']],
+        'seller'        => ['@type'=>'LocalBusiness','name'=>'Pepe','address'=>['@type'=>'PostalAddress','addressLocality'=>'Douala','addressCountry'=>'CM']],
         'priceValidUntil' => date('Y-12-31'),
     ],
     'aggregateRating' => ['@type'=>'AggregateRating','ratingValue'=>'4.9','reviewCount'=>'127','bestRating'=>'5'],
@@ -143,7 +143,7 @@ require_once 'includes/icons.php';
             </div>
 
             <div class="why-us">
-                <h3>Pourquoi acheter chez Karim Telecom ?</h3>
+                <h3>Pourquoi acheter chez Pepe ?</h3>
                 <div class="why-us-grid">
                     <div class="why-us-item"><?= svg('box',16) ?> Boîte scellée originale</div>
                     <div class="why-us-item"><?= svg('shield',16) ?> Garantie officielle</div>

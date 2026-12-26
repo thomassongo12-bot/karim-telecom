@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $pdo = getDB();
 $B   = BASE_URL;
@@ -7,8 +7,8 @@ trackVisit($pdo, '/catalogue');
 $cat    = $_GET['cat'] ?? '';
 $search = $_GET['q'] ?? '';
 
-$pageTitle = 'Téléphones à vendre à Douala — Karim Telecom';
-$pageDesc  = 'Catalogue complet des téléphones disponibles chez Karim Telecom à Douala. Paiement à la livraison.';
+$pageTitle = 'Téléphones à vendre à Douala — Pepe';
+$pageDesc  = 'Catalogue complet des téléphones disponibles chez Pepe à Douala. Paiement à la livraison.';
 
 // Récupérer les produits avec filtre optionnel
 if ($cat || $search) {

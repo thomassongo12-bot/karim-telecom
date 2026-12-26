@@ -13,7 +13,7 @@ $siteConfigFile = dirname(__DIR__) . '/config/site.php';
 $siteConfig = [];
 if (file_exists($siteConfigFile)) $siteConfig = include $siteConfigFile;
 
-$nomSite       = $siteConfig['nom_site']       ?? 'Karim Telecom';
+$nomSite       = $siteConfig['nom_site']       ?? 'Pepe';
 $slogan        = $siteConfig['slogan']         ?? '';
 $logo          = $siteConfig['logo']           ?? '';
 $favicon       = $siteConfig['favicon']        ?? '';
@@ -33,7 +33,7 @@ $baseUrl  = $baseMatch[1] ?? '/Karim_Telecom';
 $success = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $newNom    = trim($_POST['nom_site']  ?? 'Karim Telecom');
+    $newNom    = trim($_POST['nom_site']  ?? 'Pepe');
     $newSlogan = trim($_POST['slogan']    ?? '');
     $newWa     = preg_replace('/\D/', '', $_POST['wa_number'] ?? '237600000000');
     $newBase   = rtrim(trim($_POST['base_url'] ?? '/Karim_Telecom'), '/');
@@ -141,7 +141,7 @@ include 'layout.php';
         <div class="form-grid" style="margin-bottom:1.5rem;">
             <div class="form-group">
                 <label>Nom du site</label>
-                <input type="text" name="nom_site" value="<?= htmlspecialchars($nomSite) ?>" placeholder="Karim Telecom">
+                <input type="text" name="nom_site" value="<?= htmlspecialchars($nomSite) ?>" placeholder="Pepe">
             </div>
             <div class="form-group">
                 <label>Slogan</label>

@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once __DIR__ . '/icons.php';
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
 function activeClass($page) {
@@ -13,7 +13,7 @@ $_siteFile   = __DIR__ . '/../config/site.php';
 if (file_exists($_siteFile)) $_siteConfig = include $_siteFile;
 $_logo    = $_siteConfig['logo']    ?? '';
 $_favicon = $_siteConfig['favicon'] ?? '';
-$_nomSite = $_siteConfig['nom_site'] ?? 'Karim Telecom';
+$_nomSite = $_siteConfig['nom_site'] ?? 'Pepe';
 $_slogan  = $_siteConfig['slogan']  ?? 'Téléphones & Accessoires';
 
 // Valeur de recherche courante
@@ -31,7 +31,7 @@ $_tel   = function_exists('telLink') ? telLink() : 'tel:+237600000000';
     <title><?= htmlspecialchars($pageTitle ?? $_nomSite . ' — Téléphones & Accessoires à Douala') ?></title>
     <meta name="description" content="<?= htmlspecialchars($pageDesc ?? 'Achetez vos téléphones iPhone, Samsung à Douala. Paiement à la livraison, garantie officielle. ' . getSitePhone()) ?>">
     <meta name="robots" content="index, follow">
-    <meta name="author" content="Karim Telecom">
+    <meta name="author" content="Pepe">
     <meta name="geo.region" content="CM-LT">
     <meta name="geo.placename" content="Douala, Cameroun">
     <!-- Open Graph -->
@@ -116,7 +116,7 @@ $_tel   = function_exists('telLink') ? telLink() : 'tel:+237600000000';
             <a href="<?= $_tel ?>" class="header-phone">
                 <?= svg('phone-call', 16) ?> <?= htmlspecialchars($_phone) ?>
             </a>
-            <a href="<?= waLink('Bonjour Karim Telecom, je voudrais des informations.') ?>"
+            <a href="<?= waLink('Bonjour Pepe, je voudrais des informations.') ?>"
                target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">
                 <?= svg('whatsapp', 16) ?> WhatsApp
             </a>

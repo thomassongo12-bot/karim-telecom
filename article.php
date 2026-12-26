@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $pdo = getDB();
 $B   = BASE_URL;
@@ -14,9 +14,9 @@ $autres = $pdo->prepare("SELECT * FROM articles WHERE slug != ? ORDER BY date_pu
 $autres->execute([$slug]);
 $autresArticles = $autres->fetchAll();
 
-$pageTitle = $art['titre'] . ' | Karim Telecom';
+$pageTitle = $art['titre'] . ' | Pepe';
 $pageDesc  = mb_substr($art['extrait'],0,160);
-$pageJsonLd = json_encode(['@context'=>'https://schema.org','@type'=>'Article','headline'=>$art['titre'],'description'=>$art['extrait'],'datePublished'=>$art['date_publication'],'author'=>['@type'=>'Organization','name'=>'Karim Telecom'],'publisher'=>['@type'=>'Organization','name'=>'Karim Telecom']]);
+$pageJsonLd = json_encode(['@context'=>'https://schema.org','@type'=>'Article','headline'=>$art['titre'],'description'=>$art['extrait'],'datePublished'=>$art['date_publication'],'author'=>['@type'=>'Organization','name'=>'Pepe'],'publisher'=>['@type'=>'Organization','name'=>'Pepe']]);
 
 include 'includes/header.php';
 require_once 'includes/icons.php';
@@ -35,7 +35,7 @@ require_once 'includes/icons.php';
         <div class="article-meta">
             <span><?= svg('calendar',14) ?> <?= date('d M Y', strtotime($art['date_publication'])) ?></span>
             <span><?= svg('clock',14) ?> <?= $art['temps_lecture'] ?> min de lecture</span>
-            <span><?= svg('users',14) ?> Karim Telecom</span>
+            <span><?= svg('users',14) ?> Pepe</span>
         </div>
     </div>
 
@@ -53,7 +53,7 @@ require_once 'includes/icons.php';
     <div class="cta-inline">
         <h3>Prêt à acheter votre téléphone ?</h3>
         <p>Contactez-nous sur WhatsApp pour disponibilité, prix et livraison.</p>
-        <a href="<?= waLink('Bonjour Karim Telecom, j\'ai lu votre article et je voudrais commander.') ?>" target="_blank" rel="noopener" class="btn" style="background:#fff;color:#16a34a;font-weight:700;"><?= svg('whatsapp',16) ?> Commander sur WhatsApp</a>
+        <a href="<?= waLink('Bonjour Pepe, j\'ai lu votre article et je voudrais commander.') ?>" target="_blank" rel="noopener" class="btn" style="background:#fff;color:#16a34a;font-weight:700;"><?= svg('whatsapp',16) ?> Commander sur WhatsApp</a>
     </div>
 
     <?php if ($autresArticles): ?>

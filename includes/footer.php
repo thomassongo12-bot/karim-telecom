@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 if (!function_exists('svg')) require_once __DIR__ . '/icons.php';
 $_B = defined('BASE_URL') ? BASE_URL : '';
 $_phone = function_exists('getSitePhone') ? getSitePhone() : '+237 600 000 000';
@@ -8,7 +8,7 @@ $_tel   = function_exists('telLink') ? telLink() : 'tel:+237600000000';
     <div class="container">
         <h2>Une question ? Écrivez-nous sur WhatsApp</h2>
         <p>Notre équipe répond en quelques minutes, 7j/7.</p>
-        <a href="<?= waLink('Bonjour Karim Telecom, je voudrais des informations.') ?>"
+        <a href="<?= waLink('Bonjour Pepe, je voudrais des informations.') ?>"
            target="_blank" rel="noopener" class="btn btn-lg"
            style="background:#fff;color:#16a34a;font-weight:800;">
             <?= svg('whatsapp', 18) ?> Démarrer sur WhatsApp
@@ -21,7 +21,7 @@ $_tel   = function_exists('telLink') ? telLink() : 'tel:+237600000000';
     <div class="container">
         <div class="footer-grid">
             <div>
-                <div class="footer-logo"><?= svg('phone', 18) ?> Karim Telecom</div>
+                <div class="footer-logo"><?= svg('phone', 18) ?> Pepe</div>
                 <p class="footer-tagline">Votre boutique de confiance pour acheter des téléphones à Douala. Produits 100% originaux, garantie officielle.</p>
                 <div class="footer-social">
                     <a href="#" title="Facebook"><?= svg('facebook', 18) ?></a>
@@ -59,7 +59,7 @@ $_tel   = function_exists('telLink') ? telLink() : 'tel:+237600000000';
             </div>
         </div>
         <div class="footer-bottom">
-            <span>© <?= date('Y') ?> Karim Telecom. Tous droits réservés.</span>
+            <span>© <?= date('Y') ?> Pepe. Tous droits réservés.</span>
             <span><?= svg('flag', 14) ?> Fièrement camerounais</span>
         </div>
     </div>

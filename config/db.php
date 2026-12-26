@@ -1,22 +1,20 @@
-<?php
+﻿<?php
 // =============================================
-// Karim Telecom — Configuration
+// Pepe — Configuration
 // =============================================
 
 // Base de données
 define('DB_HOST', 'localhost');
-define('DB_USER', 'u151921317_karim');
-define('DB_PASS', 'Youmbi72@');
-define('DB_NAME', 'u151921317_karim_telecom');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'karim_telecom');
 
 // WhatsApp
 define('WA_NUMBER', '237692091345');
 define('SITE_NAME', 'Pepe');
 
 // URL de base
-// En local XAMPP : '/Karim_Telecom'
-// Sur Hostinger avec domaine : '' (vide)
-define('BASE_URL', '');
+define('BASE_URL', '/Karim_Telecom');
 
 // Connexion PDO
 function getDB() {
@@ -67,7 +65,7 @@ function getMainImage($pdo, $produitId) {
 
 function waLink($message = '') {
     if (empty($message)) {
-        $message = 'Bonjour Karim Telecom, je voudrais des informations sur vos téléphones.';
+        $message = 'Bonjour Pepe, je voudrais des informations sur vos téléphones.';
     }
     return 'https://wa.me/' . WA_NUMBER . '?text=' . rawurlencode($message);
 }

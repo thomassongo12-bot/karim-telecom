@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 // =============================================
-// Karim Telecom — Configuration
+// Pepe — Configuration
 // COPIEZ CE FICHIER EN config/db.php et remplissez vos valeurs
 // =============================================
 
@@ -12,7 +12,7 @@ define('DB_NAME', 'votre_base_de_donnees');
 
 // WhatsApp (sans +, sans espaces)
 define('WA_NUMBER', '237600000000');
-define('SITE_NAME', 'Karim Telecom');
+define('SITE_NAME', 'Pepe');
 
 // URL de base
 // En local XAMPP : '/Karim_Telecom'

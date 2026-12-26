@@ -4,12 +4,12 @@ $pdo = getDB();
 require_once 'includes/tracker.php';
 trackVisit($pdo, '/index');
 
-$pageTitle = 'Karim Telecom — Téléphones & Accessoires à Douala | Paiement à la livraison';
+$pageTitle = 'Pepe — Téléphones & Accessoires à Douala | Paiement à la livraison';
 $pageDesc  = 'Achetez vos téléphones iPhone, Samsung, Xiaomi à Douala. Paiement à la livraison, garantie officielle, boutique physique Akwa. +500 clients satisfaits.';
 
 $pageJsonLd = json_encode([
     '@context' => 'https://schema.org', '@type' => 'LocalBusiness',
-    'name' => 'Karim Telecom', 'telephone' => '+' . WA_NUMBER,
+    'name' => 'Pepe', 'telephone' => '+' . WA_NUMBER,
     'address' => ['@type'=>'PostalAddress','streetAddress'=>'Carrefour Warda, Akwa','addressLocality'=>'Douala','addressCountry'=>'CM'],
     'geo' => ['@type'=>'GeoCoordinates','latitude'=>4.0511,'longitude'=>9.7679],
     'openingHoursSpecification' => [
@@ -69,7 +69,7 @@ $totalSlides = count($sliderImages);
                 transition:opacity 1s ease-in-out;">
 
         <!-- Image de fond — cadrée à droite sur mobile -->
-        <img src="<?= htmlspecialchars($img['src']) ?>" alt="Karim Telecom"
+        <img src="<?= htmlspecialchars($img['src']) ?>" alt="Pepe"
              loading="<?= $i===0?'eager':'lazy' ?>"
              class="hslide-bg">
 
@@ -89,7 +89,7 @@ $totalSlides = count($sliderImages);
                    style="background:#dc2626;border-color:#dc2626;color:#fff;font-size:.82rem;padding:.45rem 1.1rem;">
                     Découvrir
                 </a>
-                <a href="<?= waLink('Bonjour Karim Telecom, je voudrais des informations.') ?>"
+                <a href="<?= waLink('Bonjour Pepe, je voudrais des informations.') ?>"
                    target="_blank" rel="noopener" class="btn btn-sm"
                    style="background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.32);color:#fff;font-size:.82rem;padding:.45rem 1.1rem;">
                     <?= svg('whatsapp',15) ?> WhatsApp
@@ -323,7 +323,7 @@ $_mapSrc    = 'https://maps.google.com/maps?q=' . urlencode($_mapLat) . ',' . ur
             <?php if ($_photoBout): ?>
             <div style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);aspect-ratio:16/10;">
                 <img src="<?= $B ?>/uploads/site/<?= htmlspecialchars($_photoBout) ?>"
-                     alt="Boutique Karim Telecom"
+                     alt="Boutique Pepe"
                      style="width:100%;height:100%;object-fit:cover;display:block;">
             </div>
             <?php else: ?>
@@ -336,7 +336,7 @@ $_mapSrc    = 'https://maps.google.com/maps?q=' . urlencode($_mapLat) . ',' . ur
 
             <div class="store-info">
                 <h2>Une boutique physique de confiance à Douala</h2>
-                <p>Karim Telecom est installé au cœur d'Akwa, Douala. Venez tester les produits, les comparer et poser vos questions avant d'acheter. Pas d'achat en aveugle.</p>
+                <p>Pepe est installé au cœur d'Akwa, Douala. Venez tester les produits, les comparer et poser vos questions avant d'acheter. Pas d'achat en aveugle.</p>
                 <div class="store-details">
                     <div class="store-detail"><?= svg('map-pin', 18) ?><span><?= htmlspecialchars($_adresse) ?></span></div>
                     <div class="store-detail"><?= svg('phone-call', 18) ?><a href="<?= telLink() ?>"><?= htmlspecialchars(getSitePhone()) ?></a></div>
@@ -345,9 +345,9 @@ $_mapSrc    = 'https://maps.google.com/maps?q=' . urlencode($_mapLat) . ',' . ur
                 </div>
                 <div class="map-embed">
                     <iframe src="<?= htmlspecialchars($_mapSrc) ?>"
-                        allowfullscreen loading="lazy" title="Karim Telecom — <?= htmlspecialchars($_adresse) ?>"></iframe>
+                        allowfullscreen loading="lazy" title="Pepe — <?= htmlspecialchars($_adresse) ?>"></iframe>
                 </div>
-                <a href="<?= waLink('Bonjour Karim Telecom, je voudrais passer en boutique.') ?>"
+                <a href="<?= waLink('Bonjour Pepe, je voudrais passer en boutique.') ?>"
                    target="_blank" rel="noopener" class="btn btn-whatsapp">
                     <?= svg('whatsapp', 18) ?> Nous écrire sur WhatsApp
                 </a>

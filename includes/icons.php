@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Karim Telecom — Bibliothèque d'icônes SVG centralisée
+ * Pepe — Bibliothèque d'icônes SVG centralisée
  * Heroicons Outline — https://heroicons.com
  */
 function svg($name, $size = 20, $class = '', $style = '') {

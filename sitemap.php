@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Karim Telecom — Sitemap XML dynamique
+ * Pepe — Sitemap XML dynamique
  * Accès : /Karim_Telecom/sitemap.php
  */
 require_once 'config/db.php';

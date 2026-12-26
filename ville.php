@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $pdo = getDB();
 $B   = BASE_URL;
@@ -16,9 +16,9 @@ $prods->execute([$vslug]);
 $produits = $prods->fetchAll();
 foreach ($produits as &$pp) { $pp['_main_image'] = getMainImage($pdo, $pp['id']); } unset($pp);
 
-$pageTitle = 'Acheter un téléphone à ' . $ville['nom'] . ' — Karim Telecom';
+$pageTitle = 'Acheter un téléphone à ' . $ville['nom'] . ' — Pepe';
 $pageDesc  = 'Achetez votre téléphone à ' . $ville['nom'] . '. ' . $ville['delai_livraison'] . '.';
-$waMsg     = 'Bonjour Karim Telecom, je suis à ' . $ville['nom'] . ' et je voudrais commander un téléphone.';
+$waMsg     = 'Bonjour Pepe, je suis à ' . $ville['nom'] . ' et je voudrais commander un téléphone.';
 
 include 'includes/header.php';
 require_once 'includes/icons.php';

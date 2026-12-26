@@ -1,9 +1,9 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $B   = BASE_URL;
 $pdo = getDB();
-$pageTitle = 'Contact — Karim Telecom Douala';
-$pageDesc  = 'Contactez Karim Telecom. Boutique Carrefour Warda Akwa Douala. ' . getSitePhone() . '. WhatsApp 7j/7.';
+$pageTitle = 'Contact — Pepe Douala';
+$pageDesc  = 'Contactez Pepe. Boutique Carrefour Warda Akwa Douala. ' . getSitePhone() . '. WhatsApp 7j/7.';
 
 $_sc      = include __DIR__ . '/config/site.php';
 $_adresse = $_sc['adresse'] ?? 'Carrefour Warda, Akwa, Douala, Cameroun';
@@ -17,7 +17,7 @@ require_once 'includes/icons.php';
 
 <div class="page-hero">
     <div class="container">
-        <h1>Contactez Karim Telecom</h1>
+        <h1>Contactez Pepe</h1>
         <p>WhatsApp, téléphone ou venez en boutique — nous répondons rapidement.</p>
     </div>
 </div>
@@ -51,10 +51,10 @@ require_once 'includes/icons.php';
                     </div>
                 </div>
                 <div style="margin-top:1.5rem;">
-                    <a href="<?= waLink('Bonjour Karim Telecom, je voudrais vous contacter.') ?>" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg"><?= svg('whatsapp',18) ?> Écrire sur WhatsApp maintenant</a>
+                    <a href="<?= waLink('Bonjour Pepe, je voudrais vous contacter.') ?>" target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg"><?= svg('whatsapp',18) ?> Écrire sur WhatsApp maintenant</a>
                 </div>
                 <div class="map-embed" style="margin-top:1.5rem;">
-                    <iframe src="<?= htmlspecialchars($_mapSrc) ?>" allowfullscreen loading="lazy" title="Karim Telecom — <?= htmlspecialchars($_adresse) ?>"></iframe>
+                    <iframe src="<?= htmlspecialchars($_mapSrc) ?>" allowfullscreen loading="lazy" title="Pepe — <?= htmlspecialchars($_adresse) ?>"></iframe>
                 </div>
             </div>
 
@@ -101,7 +101,7 @@ function sendWhatsApp(e) {
     var nom = document.getElementById('c-nom').value || 'Client';
     var produit = document.getElementById('c-produit').value || '';
     var msg = document.getElementById('c-msg').value || '';
-    var text = 'Bonjour Karim Telecom,\n\nNom : ' + nom;
+    var text = 'Bonjour Pepe,\n\nNom : ' + nom;
     if (produit) text += '\nTéléphone recherché : ' + produit;
     if (msg) text += '\n\nMessage : ' + msg;
     window.open('https://wa.me/<?= WA_NUMBER ?>?text=' + encodeURIComponent(text), '_blank');

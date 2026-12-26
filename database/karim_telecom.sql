@@ -1,5 +1,5 @@
--- =============================================
--- Karim Telecom — Base de données
+﻿-- =============================================
+-- Pepe — Base de données
 -- =============================================
 
 CREATE DATABASE IF NOT EXISTS karim_telecom CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -79,7 +79,7 @@ CREATE TABLE IF NOT EXISTS produit_villes (
 -- DONNÉES : Produits
 -- =============================================
 INSERT INTO produits (nom, slug, marque, prix, categorie, stockage, couleur, etat, garantie, disponibilite, en_stock, image, description, vedette) VALUES
-('iPhone 17 Pro Max 256GB', 'iphone-17-pro-max', 'Apple', 1250000, 'telephone', '256GB', 'Titane Naturel', 'Neuf', '1 an constructeur', 'Douala', 1, '', 'L\'iPhone 17 Pro Max redéfinit les standards du smartphone. Puce A19 Pro, écran 6,9 pouces OLED, caméra ProRes 8K. Le meilleur iPhone jamais fabriqué, disponible chez Karim Telecom à Douala.', 1),
+('iPhone 17 Pro Max 256GB', 'iphone-17-pro-max', 'Apple', 1250000, 'telephone', '256GB', 'Titane Naturel', 'Neuf', '1 an constructeur', 'Douala', 1, '', 'L\'iPhone 17 Pro Max redéfinit les standards du smartphone. Puce A19 Pro, écran 6,9 pouces OLED, caméra ProRes 8K. Le meilleur iPhone jamais fabriqué, disponible chez Pepe à Douala.', 1),
 ('iPhone 17 Pro 256GB', 'iphone-17-pro', 'Apple', 1050000, 'telephone', '256GB', 'Titane Blanc', 'Neuf', '1 an constructeur', 'Douala', 1, '', 'L\'iPhone 17 Pro en format compact 6,3 pouces. Puce A19 Pro, Dynamic Island, caméra 48MP. Performances Pro dans un format plus maniable.', 1),
 ('iPhone 16 Pro Max 256GB', 'iphone-16-pro-max', 'Apple', 950000, 'telephone', '256GB', 'Titane Désert', 'Neuf', '1 an constructeur', 'Douala', 1, '', 'L\'iPhone 16 Pro Max avec Apple Intelligence. Écran ProMotion 120Hz 6,9 pouces, puce A18 Pro, zoom 5x. Le choix premium accessible.', 1),
 ('Samsung Galaxy S25 Ultra', 'samsung-galaxy-s25-ultra', 'Samsung', 1150000, 'telephone', '256GB', 'Titanium Black', 'Neuf', '1 an constructeur', 'Douala', 1, '', 'Le Galaxy S25 Ultra avec S Pen intégré. Snapdragon 8 Elite, caméra 200MP, zoom 10x, Galaxy AI. Le flagship Android ultime de 2025.', 1),
@@ -96,11 +96,11 @@ INSERT INTO produits (nom, slug, marque, prix, categorie, stockage, couleur, eta
 -- DONNÉES : Villes
 -- =============================================
 INSERT INTO villes (nom, slug, description, delai_livraison, emoji) VALUES
-('Douala', 'douala', 'Karim Telecom est basé à Douala, capitale économique du Cameroun. Livraison le jour même dans tous les quartiers : Akwa, Bonanjo, Bonapriso, Makepe, Logbessou, Ndokoti et bien d\'autres.', 'Livraison le jour même (J+0)', '🏙️'),
+('Douala', 'douala', 'Pepe est basé à Douala, capitale économique du Cameroun. Livraison le jour même dans tous les quartiers : Akwa, Bonanjo, Bonapriso, Makepe, Logbessou, Ndokoti et bien d\'autres.', 'Livraison le jour même (J+0)', '🏙️'),
 ('Yaoundé', 'yaounde', 'Nous livrons à Yaoundé, capitale politique du Cameroun. Nos produits partent de Douala avec des partenaires logistiques fiables. Commandez le matin, recevez demain.', 'Livraison en 24-48h', '🏛️'),
-('Bafoussam', 'bafoussam', 'Karim Telecom dessert Bafoussam et toute la région de l\'Ouest. Nos produits sont expédiés via nos partenaires. Paiement à la livraison disponible.', 'Livraison en 2-3 jours', '🌿'),
+('Bafoussam', 'bafoussam', 'Pepe dessert Bafoussam et toute la région de l\'Ouest. Nos produits sont expédiés via nos partenaires. Paiement à la livraison disponible.', 'Livraison en 2-3 jours', '🌿'),
 ('Bamenda', 'bamenda', 'Nous livrons dans la région du Nord-Ouest, à Bamenda et environs. Tous nos téléphones sont disponibles avec garantie et facture officielle.', 'Livraison en 2-3 jours', '⛰️'),
-('Garoua', 'garoua', 'Karim Telecom livre dans le Nord du Cameroun, à Garoua. Contactez-nous sur WhatsApp pour planifier votre livraison et choisir votre point de retrait.', 'Livraison en 3-4 jours', '☀️');
+('Garoua', 'garoua', 'Pepe livre dans le Nord du Cameroun, à Garoua. Contactez-nous sur WhatsApp pour planifier votre livraison et choisir votre point de retrait.', 'Livraison en 3-4 jours', '☀️');
 
 -- =============================================
 -- DONNÉES : Produit-Villes
@@ -123,11 +123,11 @@ INSERT INTO produit_villes (produit_id, ville_slug) VALUES
 -- DONNÉES : Avis clients
 -- =============================================
 INSERT INTO avis (nom, ville, note, texte, produit_achete, date_avis) VALUES
-('Armand Tchamba', 'Douala', 5, 'Excellent service ! J\'ai commandé un iPhone 16 Pro Max le matin et reçu l\'après-midi à Akwa. Téléphone 100% original, boîte scellée. Je recommande fortement Karim Telecom !', 'iPhone 16 Pro Max 256GB', '2025-01-15'),
+('Armand Tchamba', 'Douala', 5, 'Excellent service ! J\'ai commandé un iPhone 16 Pro Max le matin et reçu l\'après-midi à Akwa. Téléphone 100% original, boîte scellée. Je recommande fortement Pepe !', 'iPhone 16 Pro Max 256GB', '2025-01-15'),
 ('Marie-Claire Fouda', 'Yaoundé', 5, 'J\'ai offert un Samsung Galaxy S25 Ultra à mon mari. L\'équipe m\'a aidée à choisir. Livraison rapide à Yaoundé, bien emballé. Prix honnête et facture remise. Parfait !', 'Samsung Galaxy S25 Ultra', '2025-01-28'),
-('Patrice Nkomo', 'Douala', 5, 'Troisième achat chez Karim Telecom ! Toujours satisfait. iPhone 15 pour ma fille étudiante. Le suivi WhatsApp est top, réponse rapide et très professionnel.', 'iPhone 15 128GB', '2025-02-03'),
+('Patrice Nkomo', 'Douala', 5, 'Troisième achat chez Pepe ! Toujours satisfait. iPhone 15 pour ma fille étudiante. Le suivi WhatsApp est top, réponse rapide et très professionnel.', 'iPhone 15 128GB', '2025-02-03'),
 ('Aïssatou Bello', 'Garoua', 4, 'Bonne expérience. Tecno Spark 20 pour mon fils. Livraison à Garoua en 2 jours, bien tenu informée. Téléphone fonctionne parfaitement, garantie incluse.', 'Tecno Spark 20', '2025-02-10'),
-('Jean-Pierre Essomba', 'Bafoussam', 5, 'L\'équipe m\'a conseillé honnêtement entre iPhone et Samsung. J\'ai pris l\'iPhone 17 Pro. Super qualité, boîte scellée, facture officielle. Bravo Karim Telecom !', 'iPhone 17 Pro 256GB', '2025-02-18'),
+('Jean-Pierre Essomba', 'Bafoussam', 5, 'L\'équipe m\'a conseillé honnêtement entre iPhone et Samsung. J\'ai pris l\'iPhone 17 Pro. Super qualité, boîte scellée, facture officielle. Bravo Pepe !', 'iPhone 17 Pro 256GB', '2025-02-18'),
 ('Sylvie Mengue', 'Yaoundé', 5, 'AirPods Pro 2 reçus en parfait état ! Paiement à la livraison comme promis. Emballage Apple original intact. Service client disponible même le weekend.', 'AirPods Pro 2', '2025-03-01');
 
 -- =============================================
@@ -148,7 +148,7 @@ INSERT INTO articles (titre, slug, extrait, contenu, categorie, temps_lecture, d
 <p>L\'iPhone 15 avec Dynamic Island et USB-C est la meilleure entrée de gamme Apple. Il offre une expérience iOS complète à un prix plus accessible.</p>
 <h3>Conseils pour acheter un iPhone au Cameroun</h3>
 <ul>
-<li>Achetez toujours chez un revendeur de confiance comme Karim Telecom</li>
+<li>Achetez toujours chez un revendeur de confiance comme Pepe</li>
 <li>Exigez la boîte scellée originale Apple</li>
 <li>Demandez une facture officielle pour la garantie</li>
 <li>Vérifiez le numéro IMEI sur le site Apple</li>
@@ -193,7 +193,7 @@ INSERT INTO articles (titre, slug, extrait, contenu, categorie, temps_lecture, d
 <ul>
 <li>Évitez les contrefaçons — méfiez-vous des prix trop bas</li>
 <li>Exigez une garantie minimum de 6 mois</li>
-<li>Testez avant d\'acheter chez Karim Telecom</li>
+<li>Testez avant d\'acheter chez Pepe</li>
 </ul>',
 'Guide d\'achat', 7, '2025-02-05'),
 
@@ -213,7 +213,7 @@ INSERT INTO articles (titre, slug, extrait, contenu, categorie, temps_lecture, d
 <p>Grand écran, batterie massive, double SIM. Parfait pour le premier téléphone étudiant.</p>
 <h3>Budget 300 000-400 000 FCFA : Samsung Galaxy A56 (320 000 FCFA)</h3>
 <p>Avec Android 15 et 4 ans de mises à jour, il durera toute la durée de vos études. Écran AMOLED, IP67, caméra 50MP pour scanner les cours.</p>
-<h3>Conseil Karim Telecom</h3>
+<h3>Conseil Pepe</h3>
 <p>Venez en boutique tester les appareils avant d\'acheter. Paiement à la livraison disponible. Facture officielle fournie.</p>',
 'Guide d\'achat', 9, '2025-03-05'),
 
@@ -222,7 +222,7 @@ INSERT INTO articles (titre, slug, extrait, contenu, categorie, temps_lecture, d
 'Le duel au sommet entre les deux smartphones les plus puissants de 2025. Lequel vaut votre argent au Cameroun ?',
 '<h2>Samsung S25 Ultra vs iPhone 17 Pro Max</h2>
 <p>Deux géants, deux philosophies. Voici le comparatif pour le marché camerounais.</p>
-<h3>Les prix chez Karim Telecom</h3>
+<h3>Les prix chez Pepe</h3>
 <ul>
 <li>iPhone 17 Pro Max : 1 250 000 FCFA</li>
 <li>Samsung Galaxy S25 Ultra : 1 150 000 FCFA</li>

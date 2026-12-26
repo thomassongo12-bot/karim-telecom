@@ -1,4 +1,4 @@
-<?php
+﻿<?php
 $pdo = getDB();
 $adminPage = basename($_SERVER['PHP_SELF'], '.php');
 
@@ -34,7 +34,7 @@ function icon($name, $size = 18) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($adminTitle ?? 'Admin') ?> — Karim Telecom</title>
+    <title><?= htmlspecialchars($adminTitle ?? 'Admin') ?> — Pepe</title>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { font-size: 15px; }
@@ -213,7 +213,7 @@ function icon($name, $size = 18) {
             <?= icon('phone', 20) ?>
         </div>
         <div class="sidebar-logo-text">
-            <div class="name">Karim Telecom</div>
+            <div class="name">Pepe</div>
             <div class="sub">Administration</div>
         </div>
     </div>

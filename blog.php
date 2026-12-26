@@ -1,8 +1,8 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $pdo = getDB();
 $B   = BASE_URL;
-$pageTitle = 'Blog — Guides & Conseils | Karim Telecom';
+$pageTitle = 'Blog — Guides & Conseils | Pepe';
 $pageDesc  = 'Guides d\'achat, comparatifs, conseils pour acheter un téléphone au Cameroun.';
 $articles = $pdo->query("SELECT * FROM articles ORDER BY date_publication DESC")->fetchAll();
 include 'includes/header.php';

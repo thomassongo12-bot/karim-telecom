@@ -1,15 +1,15 @@
-<?php
+﻿<?php
 require_once 'config/db.php';
 $B = BASE_URL;
-$pageTitle = 'À propos — Karim Telecom Douala';
-$pageDesc  = 'Karim Telecom, votre boutique de téléphones à Douala depuis 2022. Boutique physique Akwa, produits originaux, garantie officielle.';
+$pageTitle = 'À propos — Pepe Douala';
+$pageDesc  = 'Pepe, votre boutique de téléphones à Douala depuis 2022. Boutique physique Akwa, produits originaux, garantie officielle.';
 include 'includes/header.php';
 require_once 'includes/icons.php';
 ?>
 
 <div class="page-hero">
     <div class="container">
-        <h1>À propos de Karim Telecom</h1>
+        <h1>À propos de Pepe</h1>
         <p>Votre boutique de confiance à Douala depuis 2022</p>
     </div>
 </div>
@@ -19,15 +19,15 @@ require_once 'includes/icons.php';
         <div class="about-grid">
             <div class="store-img-placeholder">
                 <?= svg('store',52) ?>
-                <p>La boutique Karim Telecom</p>
+                <p>La boutique Pepe</p>
                 <small>Carrefour Warda, Akwa, Douala</small>
             </div>
             <div>
                 <h2 style="font-size:1.6rem;font-weight:800;margin-bottom:1rem;">Notre histoire</h2>
-                <p style="color:#374151;margin-bottom:1rem;line-height:1.8;">Karim Telecom est né en 2022 d'une constatation simple : les Camerounais méritaient un accès à des téléphones 100% originaux avec un service digne de ce nom.</p>
+                <p style="color:#374151;margin-bottom:1rem;line-height:1.8;">Pepe est né en 2022 d'une constatation simple : les Camerounais méritaient un accès à des téléphones 100% originaux avec un service digne de ce nom.</p>
                 <p style="color:#374151;margin-bottom:1rem;line-height:1.8;">Nous avons ouvert notre boutique physique à Akwa, Douala avec une promesse : <strong>vendre uniquement des produits originaux, avec garantie, facture et un service WhatsApp disponible 7j/7.</strong></p>
                 <p style="color:#374151;margin-bottom:1.5rem;line-height:1.8;">Aujourd'hui, plus de 500 clients nous font confiance à Douala et partout au Cameroun.</p>
-                <a href="<?= waLink('Bonjour Karim Telecom, je voudrais en savoir plus.') ?>" target="_blank" rel="noopener" class="btn btn-whatsapp"><?= svg('whatsapp',18) ?> Nous contacter sur WhatsApp</a>
+                <a href="<?= waLink('Bonjour Pepe, je voudrais en savoir plus.') ?>" target="_blank" rel="noopener" class="btn btn-whatsapp"><?= svg('whatsapp',18) ?> Nous contacter sur WhatsApp</a>
             </div>
         </div>
     </div>

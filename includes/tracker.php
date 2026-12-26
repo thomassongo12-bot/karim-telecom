@@ -1,6 +1,6 @@
-<?php
+﻿<?php
 /**
- * Karim Telecom — Tracker de visites (privacy-friendly, sans cookies)
+ * Pepe — Tracker de visites (privacy-friendly, sans cookies)
  * Enregistre page, IP hashée, date et heure
  */
 function trackVisit($pdo, $page = '') {

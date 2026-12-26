@@ -1,5 +1,5 @@
--- =============================================
--- Karim Telecom — Import Hostinger
+﻿-- =============================================
+-- Pepe — Import Hostinger
 -- NE PAS modifier CREATE DATABASE ni USE
 -- Importez directement dans votre base Hostinger
 -- =============================================
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS parametres (
     id INT PRIMARY KEY DEFAULT 1,
     logo VARCHAR(255) DEFAULT '',
     favicon VARCHAR(255) DEFAULT '',
-    nom_site VARCHAR(100) DEFAULT 'Karim Telecom',
+    nom_site VARCHAR(100) DEFAULT 'Pepe',
     slogan VARCHAR(255) DEFAULT 'Telephones & Accessoires'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 INSERT INTO parametres (id) VALUES (1) ON DUPLICATE KEY UPDATE id=1;
@@ -149,11 +149,11 @@ INSERT IGNORE INTO categories (nom, slug, image, ordre) VALUES
 
 -- Villes
 INSERT IGNORE INTO villes (nom, slug, description, delai_livraison) VALUES
-('Douala',    'douala',    'Karim Telecom est base a Douala. Livraison le jour meme dans tous les quartiers.',         'Livraison le jour meme (J+0)'),
+('Douala',    'douala',    'Pepe est base a Douala. Livraison le jour meme dans tous les quartiers.',         'Livraison le jour meme (J+0)'),
 ('Yaounde',   'yaounde',   'Nous livrons a Yaounde avec des partenaires fiables.',                                     'Livraison en 24-48h'),
-('Bafoussam', 'bafoussam', 'Karim Telecom dessert Bafoussam et toute la region de l\'Ouest.',                         'Livraison en 2-3 jours'),
+('Bafoussam', 'bafoussam', 'Pepe dessert Bafoussam et toute la region de l\'Ouest.',                         'Livraison en 2-3 jours'),
 ('Bamenda',   'bamenda',   'Nous livrons dans la region du Nord-Ouest, a Bamenda et environs.',                       'Livraison en 2-3 jours'),
-('Garoua',    'garoua',    'Karim Telecom livre dans le Nord du Cameroun, a Garoua.',                                 'Livraison en 3-4 jours');
+('Garoua',    'garoua',    'Pepe livre dans le Nord du Cameroun, a Garoua.',                                 'Livraison en 3-4 jours');
 
 -- Produit-Villes
 INSERT IGNORE INTO produit_villes (produit_id, ville_slug) VALUES
@@ -170,7 +170,7 @@ INSERT IGNORE INTO produit_villes (produit_id, ville_slug) VALUES
 INSERT IGNORE INTO avis (nom, ville, note, texte, produit_achete, date_avis) VALUES
 ('Armand Tchamba',    'Douala',    5, 'Excellent service ! iPhone commande le matin, recu l apres-midi. Telephone 100% original. Je recommande !',              'iPhone 16 Pro Max 256GB',  '2025-01-15'),
 ('Marie-Claire Fouda','Yaounde',   5, 'Samsung Galaxy S25 Ultra pour mon mari. Livraison rapide, bien emballe. Prix honnete et facture remise.',                 'Samsung Galaxy S25 Ultra', '2025-01-28'),
-('Patrice Nkomo',     'Douala',    5, 'Troisieme achat chez Karim Telecom ! Toujours satisfait. Suivi WhatsApp top, tres professionnel.',                       'iPhone 15 128GB',          '2025-02-03'),
+('Patrice Nkomo',     'Douala',    5, 'Troisieme achat chez Pepe ! Toujours satisfait. Suivi WhatsApp top, tres professionnel.',                       'iPhone 15 128GB',          '2025-02-03'),
 ('Aissatou Bello',    'Garoua',    4, 'Bonne experience. Tecno Spark 20 pour mon fils. Livraison a Garoua en 2 jours. Garantie incluse.',                       'Tecno Spark 20',           '2025-02-10'),
 ('Jean-Pierre Essomba','Bafoussam',5, 'L equipe m a conseille honnêtement. Pris l iPhone 17 Pro. Super qualite, boite scellee, facture officielle.',            'iPhone 17 Pro 256GB',      '2025-02-18'),
 ('Sylvie Mengue',     'Yaounde',   5, 'AirPods Pro 2 recus en parfait etat ! Paiement a la livraison comme promis. Service client disponible le weekend.',      'AirPods Pro 2',            '2025-03-01');
@@ -194,5 +194,5 @@ INSERT IGNORE INTO articles (titre, slug, extrait, contenu, categorie, temps_lec
 
 ('Samsung S25 Ultra vs iPhone 17 Pro Max', 'samsung-s25-ultra-vs-iphone-17-pro-max',
 'Le duel au sommet entre les deux smartphones les plus puissants de 2025.',
-'<h2>Samsung S25 Ultra vs iPhone 17 Pro Max</h2><h3>Prix chez Karim Telecom</h3><ul><li>iPhone 17 Pro Max : 1 250 000 FCFA</li><li>Samsung Galaxy S25 Ultra : 1 150 000 FCFA</li></ul><h3>Performances</h3><p>iPhone A19 Pro domine les benchmarks. S25 Ultra excellent pour le multitache.</p><h3>Photo</h3><p>Samsung : 200MP, zoom 10x. iPhone : ProRes 8K, couleurs naturelles.</p><h3>Verdict</h3><p>iPhone pour la video. Samsung pour la productivite et le zoom.</p>',
+'<h2>Samsung S25 Ultra vs iPhone 17 Pro Max</h2><h3>Prix chez Pepe</h3><ul><li>iPhone 17 Pro Max : 1 250 000 FCFA</li><li>Samsung Galaxy S25 Ultra : 1 150 000 FCFA</li></ul><h3>Performances</h3><p>iPhone A19 Pro domine les benchmarks. S25 Ultra excellent pour le multitache.</p><h3>Photo</h3><p>Samsung : 200MP, zoom 10x. iPhone : ProRes 8K, couleurs naturelles.</p><h3>Verdict</h3><p>iPhone pour la video. Samsung pour la productivite et le zoom.</p>',
 'Comparatif', 12, '2025-02-25');

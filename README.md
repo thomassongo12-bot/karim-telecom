@@ -1,4 +1,4 @@
-# Karim Telecom — Site e-commerce PHP
+﻿# Pepe — Site e-commerce PHP
 
 Boutique de téléphones à Douala, Cameroun. PHP + MySQL, sans framework.
 
