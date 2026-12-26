@@ -67,4 +67,3 @@ function svg($name, $size = 20, $class = '', $style = '') {
     $d = $paths[$name] ?? $paths['check'];
     return '<svg xmlns="http://www.w3.org/2000/svg" '.$attr.'>'.$d.'</svg>';
 }
-?>

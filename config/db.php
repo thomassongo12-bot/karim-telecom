@@ -93,4 +93,3 @@ function getParametre($pdo, $cle) {
         return $val ?: '';
     } catch (PDOException $e) { return ''; }
 }
-?>

@@ -130,6 +130,30 @@ require_once 'includes/icons.php';
                 <?php if ($p['stockage']): ?><tr><td>Stockage</td><td><?= htmlspecialchars($p['stockage']) ?></td></tr><?php endif; ?>
                 <tr><td>Couleur</td><td><?= htmlspecialchars($p['couleur']) ?></td></tr>
                 <tr><td>État</td><td><?= htmlspecialchars($p['etat']) ?></td></tr>
+                <?php if (!empty($p['pannes']) && $p['etat'] === 'Reconditionné'):
+                    $pannesLabels = [
+                        'ecran-change'           => 'Écran changé',
+                        'batterie-changee'       => 'Batterie changée',
+                        'face-id-off'            => 'Face ID off',
+                        'vitre-arriere-fissuree' => 'Vitre arrière fissurée',
+                        'camera-changee'         => 'Caméra changée',
+                        'petite-dote-ecran'      => 'Petite dote sur l\'écran',
+                    ];
+                    $pList = array_map(fn($v) => $pannesLabels[trim($v)] ?? $v, explode(',', $p['pannes']));
+                ?>
+                <tr>
+                    <td>Défauts</td>
+                    <td>
+                        <div style="display:flex;flex-wrap:wrap;gap:.35rem;">
+                            <?php foreach ($pList as $pl): ?>
+                            <span style="background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:50px;font-size:.72rem;font-weight:600;padding:.15rem .55rem;">
+                                <?= htmlspecialchars($pl) ?>
+                            </span>
+                            <?php endforeach; ?>
+                        </div>
+                    </td>
+                </tr>
+                <?php endif; ?>
                 <tr><td>Garantie</td><td><?= htmlspecialchars($p['garantie']) ?></td></tr>
                 <tr><td>Disponibilité</td><td><?= htmlspecialchars($p['disponibilite']) ?></td></tr>
                 <tr><td>Stock</td><td style="color:<?= $p['en_stock']?'#16a34a':'#dc2626' ?>;font-weight:600;display:flex;align-items:center;gap:.3rem;">

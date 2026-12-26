@@ -37,4 +37,3 @@ function trackClic($pdo, $produitId) {
             ->execute([$produitId, $ipHash, $today]);
     } catch (PDOException $e) { /* fail silently */ }
 }
-?>

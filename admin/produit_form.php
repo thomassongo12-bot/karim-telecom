@@ -68,6 +68,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_product'])) {
     $stockage     = trim($_POST['stockage'] ?? '');
     $couleur      = trim($_POST['couleur'] ?? '');
     $etat         = trim($_POST['etat'] ?? 'Neuf');
+    $pannesArr    = $_POST['pannes'] ?? [];
+    $pannes       = $etat === 'Reconditionné' ? implode(',', array_map('trim', $pannesArr)) : '';
     $garantie     = trim($_POST['garantie'] ?? '');
     $disponibilite= trim($_POST['disponibilite'] ?? 'Douala');
     $en_stock     = isset($_POST['en_stock']) ? 1 : 0;
@@ -81,12 +83,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_product'])) {
 
     if (!$errors) {
         if ($id) {
-            $pdo->prepare("UPDATE produits SET nom=?,slug=?,marque=?,prix=?,categorie=?,stockage=?,couleur=?,etat=?,garantie=?,disponibilite=?,en_stock=?,vedette=?,description=? WHERE id=?")
-                ->execute([$nom,$slug,$marque,$prix,$categorie,$stockage?:null,$couleur,$etat,$garantie,$disponibilite,$en_stock,$vedette,$description,$id]);
+            $pdo->prepare("UPDATE produits SET nom=?,slug=?,marque=?,prix=?,categorie=?,stockage=?,couleur=?,etat=?,pannes=?,garantie=?,disponibilite=?,en_stock=?,vedette=?,description=? WHERE id=?")
+                ->execute([$nom,$slug,$marque,$prix,$categorie,$stockage?:null,$couleur,$etat,$pannes?:null,$garantie,$disponibilite,$en_stock,$vedette,$description,$id]);
             $pdo->prepare("DELETE FROM produit_villes WHERE produit_id=?")->execute([$id]);
         } else {
-            $pdo->prepare("INSERT INTO produits (nom,slug,marque,prix,categorie,stockage,couleur,etat,garantie,disponibilite,en_stock,vedette,description) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
-                ->execute([$nom,$slug,$marque,$prix,$categorie,$stockage?:null,$couleur,$etat,$garantie,$disponibilite,$en_stock,$vedette,$description]);
+            $pdo->prepare("INSERT INTO produits (nom,slug,marque,prix,categorie,stockage,couleur,etat,pannes,garantie,disponibilite,en_stock,vedette,description) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)")
+                ->execute([$nom,$slug,$marque,$prix,$categorie,$stockage?:null,$couleur,$etat,$pannes?:null,$garantie,$disponibilite,$en_stock,$vedette,$description]);
             $id = $pdo->lastInsertId();
         }
 
@@ -307,11 +309,37 @@ include 'layout.php';
             </div>
             <div class="form-group">
                 <label>État</label>
-                <select name="etat">
-                    <?php foreach (['Neuf','Scellé','Reconditionné','FastDeal'] as $e): ?>
+                <select name="etat" id="etatSelect" onchange="togglePannes(this.value)">
+                    <?php foreach (['Neuf','Scellé','Open Box','Reconditionné'] as $e): ?>
                     <option value="<?= $e ?>" <?= ($produit['etat'] ?? 'Neuf') === $e ? 'selected' : '' ?>><?= $e ?></option>
                     <?php endforeach; ?>
                 </select>
+            </div>
+
+            <!-- Pannes — visible uniquement si état = Reconditionné -->
+            <?php $pannesActuelles = !empty($produit['pannes']) ? explode(',', $produit['pannes']) : []; ?>
+            <div class="form-group full" id="pannesBlock" style="display:<?= ($produit['etat'] ?? '') === 'Reconditionné' ? 'block' : 'none' ?>;">
+                <label>Pannes / Défauts (cochez tout ce qui s'applique)</label>
+                <div style="display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem;">
+                    <?php
+                    $pannesList = [
+                        'ecran-change'          => 'Écran changé',
+                        'batterie-changee'      => 'Batterie changée',
+                        'face-id-off'           => 'Face ID off',
+                        'vitre-arriere-fissuree'=> 'Vitre arrière fissurée',
+                        'camera-changee'        => 'Caméra changée',
+                        'petite-dote-ecran'     => 'Petite dote sur l\'écran',
+                    ];
+                    foreach ($pannesList as $val => $label):
+                        $checked = in_array($val, $pannesActuelles) ? 'checked' : '';
+                    ?>
+                    <label style="display:flex;align-items:center;gap:.45rem;padding:.4rem .85rem;border:1.5px solid <?= $checked ? '#1a56db' : '#e2e8f0' ?>;border-radius:8px;background:<?= $checked ? '#eff6ff' : '#fff' ?>;cursor:pointer;font-size:.85rem;font-weight:500;transition:all .15s;" class="panne-label">
+                        <input type="checkbox" name="pannes[]" value="<?= $val ?>" <?= $checked ?> style="width:auto;" onchange="updatePanneLabel(this)">
+                        <?= $label ?>
+                    </label>
+                    <?php endforeach; ?>
+                </div>
+                <span class="field-hint">Visible sur la fiche produit pour informer l'acheteur.</span>
             </div>
             <div class="form-group">
                 <label>Garantie</label>
@@ -360,3 +388,15 @@ include 'layout.php';
 </form>
 
 <?php include 'layout_end.php'; ?>
+<script>
+function togglePannes(val) {
+    var block = document.getElementById('pannesBlock');
+    if (block) block.style.display = (val === 'Reconditionné') ? 'block' : 'none';
+}
+function updatePanneLabel(cb) {
+    var label = cb.closest('label');
+    if (!label) return;
+    label.style.borderColor = cb.checked ? '#1a56db' : '#e2e8f0';
+    label.style.background  = cb.checked ? '#eff6ff' : '#fff';
+}
+</script>
